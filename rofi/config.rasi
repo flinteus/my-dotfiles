@@ -1,0 +1,11 @@
+/** Basic config file **/
+
+configuration {
+  show-icons:         true;
+  icon-theme:         "candy-icons";
+  font:               "monospace 12";
+  modi:               "run,drun,window";
+  terminal:           "alacritty";
+}
+
+@theme "launcher/style"

@@ -1,0 +1,13 @@
+#!/bin/bash
+WALLPAPER_DIR="$HOME/Pictures/wallpapers"
+
+# Найди случайную картинку
+WALL=$(find "$WALLPAPER_DIR" -type f \( -iname "*.jpg" -o -iname "*.png" -o -iname "*.jpeg" \) 2>/dev/null | shuf -n 1)
+
+if [ -z "$WALL" ]; then
+    echo "❌ Нет картинок в $WALLPAPER_DIR"
+    exit 1
+fi
+
+# Меняем обои
+change_wall "$WALL"

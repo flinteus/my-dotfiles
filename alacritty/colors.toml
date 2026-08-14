@@ -1,0 +1,5 @@
+# Цвета из pywal (обновляются автоматически)
+[colors]
+primary = { background = "#0f1123", foreground = "#c3c3c8" }
+normal = { black = "#0f1123", red = "#9A6B60", green = "#D88F72", yellow = "#5E5F82", blue = "#706A88", magenta = "#8A788E", cyan = "#A68C98", white = "#c3c3c8" }
+bright = { black = "#5e6074", red = "#9A6B60", green = "#D88F72", yellow = "#5E5F82", blue = "#706A88", magenta = "#8A788E", cyan = "#A68C98", white = "#c3c3c8" }

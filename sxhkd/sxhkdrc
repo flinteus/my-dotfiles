@@ -1,0 +1,72 @@
+# ============================================================
+# ГОРЯЧИЕ КЛАВИШИ
+# ============================================================
+
+# Запуск терминала
+super + Return
+    alacritty
+
+# Запуск лаунчера (rofi или dmenu)
+super + space
+    rofi -show run
+
+# Закрыть окно
+super + shift + c
+    bspc node -c
+
+# Перезапустить bspwm
+super + alt + r
+    bspc wm -r
+
+# Выйти из bspwm
+super + alt + q
+    bspc quit
+
+# Переключение между окнами
+super + Tab
+    bspc node -f next
+
+# Перемещение между рабочими столами
+super + {1-9,0}
+    bspc desktop -f '^{1-9,10}'
+
+# Переместить окно на другой рабочий стол
+super + shift + {1-9,0}
+    bspc node -d '^{1-9,10}'
+
+# Навигация по окнам (vim-клавиши)
+super + {h,j,k,l}
+    bspc node -f {west,south,north,east}
+
+# Перемещение окон (Shift + vim-клавиши)
+super + shift + {h,j,k,l}
+    bspc node -s {west,south,north,east}
+
+# Режимы окон
+super + t
+    bspc node -t tiled
+
+super + f
+    bspc node -t floating
+
+super + shift + f
+    bspc node -t fullscreen
+
+super + m
+    bspc desktop -l next
+
+# Перезагрузить sxhkd
+super + Escape
+    pkill -USR1 -x sxhkd
+
+# Скриншот области
+super + p
+    import $HOME/Pictures/Screenshot\ $(date).png &
+
+#firefox
+#super + b
+#    firefox &
+
+# Случайные обои
+super + w
+    ~/.local/bin/random-wallpaper
