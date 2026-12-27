@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -e
+mkdir -p "$HOME/Pictures"
+import "$HOME/Pictures/Screenshot-$(date +%Y-%m-%d_%H-%M-%S).png"

@@ -1,5 +1,4 @@
-# Цвета из pywal (обновляются автоматически)
 [colors]
-primary = { background = "#0f1123", foreground = "#c3c3c8" }
-normal = { black = "#0f1123", red = "#9A6B60", green = "#D88F72", yellow = "#5E5F82", blue = "#706A88", magenta = "#8A788E", cyan = "#A68C98", white = "#c3c3c8" }
-bright = { black = "#5e6074", red = "#9A6B60", green = "#D88F72", yellow = "#5E5F82", blue = "#706A88", magenta = "#8A788E", cyan = "#A68C98", white = "#c3c3c8" }
+primary = { background = "#0e0e20", foreground = "#c2c2c7" }
+normal = { black = "#0e0e20", red = "#474A57", green = "#4D5769", yellow = "#5F6574", blue = "#9F5F74", magenta = "#3C5B84", cyan = "#61738B", white = "#c2c2c7" }
+bright = { black = "#5d5d72", red = "#474A57", green = "#4D5769", yellow = "#5F6574", blue = "#9F5F74", magenta = "#3C5B84", cyan = "#61738B", white = "#c2c2c7" }

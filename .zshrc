@@ -70,7 +70,18 @@ ZSH_THEME="powerlevel10k/powerlevel10k"
 # Add wisely, as too many plugins slow down shell startup.
 plugins=(git zsh-syntax-highlighting zsh-autosuggestions)
 
-source $ZSH/oh-my-zsh.sh
+if [[ -f "$ZSH/oh-my-zsh.sh" ]]; then
+  custom=${ZSH_CUSTOM:-$ZSH/custom}
+  [[ -d "$custom/themes/powerlevel10k" ]] || ZSH_THEME=""
+  plugins=(git)
+  [[ ! -d "$custom/plugins/zsh-autosuggestions" ]] || plugins+=(zsh-autosuggestions)
+  [[ ! -d "$custom/plugins/zsh-syntax-highlighting" ]] || plugins+=(zsh-syntax-highlighting)
+  source "$ZSH/oh-my-zsh.sh"
+else
+  autoload -Uz compinit
+  compinit
+  PROMPT='%n@%m %~ %# '
+fi
 
 # User configuration
 
@@ -102,7 +113,7 @@ source $ZSH/oh-my-zsh.sh
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
-[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+[[ ! -f ~/.p10k.zsh || "$ZSH_THEME" != powerlevel10k/powerlevel10k || ! -f "$ZSH/oh-my-zsh.sh" ]] || source ~/.p10k.zsh
 
 # ============================================
 # ПЕРЕМЕННЫЕ И АЛИАСЫ
@@ -111,16 +122,15 @@ source $ZSH/oh-my-zsh.sh
 export PATH="${PATH}:${HOME}/.local/bin/"
 typeset -g POWERLEVEL9K_INSTANT_PROMPT=quiet
 
-alias obsidian='~/Downloads/Obsidian-1.12.7.AppImage --no-sandbox --ozone-platform=x11'
-alias ym='/opt/Яндекс\ Музыка/yandexmusic --no-sandbox --disable-gpu --ozone-platform=x11'
+# Install Obsidian / Yandex Music separately; do not disable their sandbox.
 alias ..='cd ..'
 alias ...='cd ../..'
 alias ....='cd ../../..'
 alias ~='cd ~'
 alias lang='setxkbmap us,ru -option grp:alt_shift_toggle'
 alias cl='clear'
-alias sp='sudo poweroff'
-alias tetris='tetro-tui'
+alias sp='loginctl poweroff'
+command -v tetro-tui >/dev/null && alias tetris='tetro-tui'
 alias ls='lsd'
 alias l='lsd -l'
 alias la='lsd -a'
@@ -133,63 +143,26 @@ alias n='nvim'
 # ============================================
 
 change_wall() {
-    if [ -z "$1" ]; then
-        echo "Использование: change_wall /путь/к/картинке"
-        return 1
-    fi
-    [ ! -f "$1" ] && echo "❌ Файл не найден: $1" && return 1
-
-    # Останавливаем Picom (чтобы не мешал)
-    killall picom 2>/dev/null
-
-    # Ставим обои
-    xwallpaper --stretch "$1" 2>/dev/null
-
-    # Генерируем цвета через pywal
-    wal -ni "$1" 2>/dev/null
-
-    # Обновляем Alacritty
-    ~/bin/update-alacritty-pywal
-
-    # Применяем цвета к текущему терминалу
-    if [ -f ~/.cache/wal/colors.sh ]; then
-        source ~/.cache/wal/colors.sh
-        echo -ne "\e]P0${color0}\e]P1${color1}\e]P2${color2}\e]P3${color3}\e]P4${color4}\e]P5${color5}\e]P6${color6}\e]P7${color7}"
-        echo -ne "\e]P8${color8}\e]P9${color9}\e]PA${color10}\e]PB${color11}\e]PC${color12}\e]PD${color13}\e]PE${color14}\e]PF${color15}"
-        echo "✅ Обои и цвета обновлены!"
-    fi
-
-    # Запускаем Picom обратно
-    picom --config ~/.config/picom/picom.conf &
+    "$HOME/.local/bin/change-wall" "$@"
 }
-
 random_wall() {
-    WALL=$(find /home/vlad/wallpapers -type f \( -iname "*.jpg" -o -iname "*.png" -o -iname "*.jpeg" \) 2>/dev/null | shuf -n 1)
-    [ -n "$WALL" ] && change_wall "$WALL" || echo "❌ Нет картинок в /home/vlad/wallpapers/"
+    "$HOME/.local/bin/random-wallpaper"
 }
 
-alias wallriwer='change_wall /home/vlad/wallpapers/mounts_and_riwer.png'
-alias wallferari='change_wall /home/vlad/wallpapers/Ferrari.jpg'
-alias wallgtr='change_wall /home/vlad/wallpapers/GTR.jpg'
-alias wallkatana='change_wall /home/vlad/wallpapers/Katana.jpg'
-alias wallsupra='change_wall /home/vlad/wallpapers/Supra.jpg'
-alias wallmah='change_wall /home/vlad/wallpapers/Mahoraga.png'
-alias wallbeach='change_wall /home/vlad/wallpapers/Beach.png'
-alias wallmount='change_wall /home/vlad/wallpapers/Mountain-2.jpg'
-alias walleve='change_wall /home/vlad/wallpapers/evernight.png'
-alias wallt='change_wall /home/vlad/wallpapers/ryo_2.png'
-alias wallkrd='change_wall /home/vlad/wallpapers/krd.png'
-alias wallwind='change_wall /home/vlad/wallpapers/Windows.jpeg'
-alias wallhor='change_wall /home/vlad/wallpapers/horizon-2.png'
-alias wallfog='change_wall /home/vlad/wallpapers/foggy-city.png'
-alias walljap='change_wall /home/vlad/wallpapers/japan-alley.png'
+alias wallriwer='change_wall $HOME/Pictures/wallpapers/mounts_and_riwer.png'
+alias wallferari='change_wall $HOME/Pictures/wallpapers/Ferrari.jpg'
+alias wallgtr='change_wall $HOME/Pictures/wallpapers/GTR.jpg'
+alias wallkatana='change_wall $HOME/Pictures/wallpapers/Katana.jpg'
+alias wallsupra='change_wall $HOME/Pictures/wallpapers/Supra.jpg'
+alias wallmah='change_wall $HOME/Pictures/wallpapers/Mahoraga.png'
+alias wallbeach='change_wall $HOME/Pictures/wallpapers/Beach.png'
+alias wallmount='change_wall $HOME/Pictures/wallpapers/Mountain-2.jpg'
+alias walleve='change_wall $HOME/Pictures/wallpapers/evernight.png'
+alias wallt='change_wall $HOME/Pictures/wallpapers/ryo_2.png'
+alias wallkrd='change_wall $HOME/Pictures/wallpapers/krd.png'
+alias wallhor='change_wall $HOME/Pictures/wallpapers/horizon-2.png'
+alias wallfog='change_wall $HOME/Pictures/wallpapers/foggy-city.png'
+alias walljap='change_wall $HOME/Pictures/wallpapers/japan-alley.png'
 alias randw='random_wall'
 
-# Автоматическая загрузка цветов при запуске терминала
-if [ -f ~/.cache/wal/colors.sh ]; then
-    source ~/.cache/wal/colors.sh
-    echo -ne "\e]P0${color0}\e]P1${color1}\e]P2${color2}\e]P3${color3}\e]P4${color4}\e]P5${color5}\e]P6${color6}\e]P7${color7}"
-    echo -ne "\e]P8${color8}\e]P9${color9}\e]PA${color10}\e]PB${color11}\e]PC${color12}\e]PD${color13}\e]PE${color14}\e]PF${color15}"
-fi
-
-pokemon-colorscripts -r
+command -v pokemon-colorscripts >/dev/null && pokemon-colorscripts -r

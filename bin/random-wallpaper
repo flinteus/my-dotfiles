@@ -1,13 +1,8 @@
-#!/bin/bash
-WALLPAPER_DIR="$HOME/Pictures/wallpapers"
-
-# Найди случайную картинку
-WALL=$(find "$WALLPAPER_DIR" -type f \( -iname "*.jpg" -o -iname "*.png" -o -iname "*.jpeg" \) 2>/dev/null | shuf -n 1)
-
-if [ -z "$WALL" ]; then
-    echo "❌ Нет картинок в $WALLPAPER_DIR"
-    exit 1
-fi
-
-# Меняем обои
-change_wall "$WALL"
+#!/usr/bin/env bash
+set -euo pipefail
+dir="${WALLPAPER_DIR:-$HOME/Pictures/wallpapers}"
+[[ -d "$dir" ]] || { echo "Missing $dir" >&2; exit 1; }
+wall=''
+IFS= read -r -d '' wall < <(find "$dir" -type f \( -iname '*.jpg' -o -iname '*.png' -o -iname '*.jpeg' \) -print0 | shuf -z -n 1) || true
+[[ -n "$wall" ]] || { echo "No wallpapers in $dir" >&2; exit 1; }
+exec "$HOME/.local/bin/change-wall" "$wall"

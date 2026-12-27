@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+theme="$HOME/.config/rofi/launcher/style.rasi"
+choice=$(printf '%s\n' 'Lock' 'Suspend' 'Logout' 'Reboot' 'Power off' | rofi -dmenu -i -no-custom -p Power -theme "$theme") || exit 0
+case "$choice" in
+  Lock) exec i3lock ;;
+  Suspend|Logout|Reboot|'Power off')
+    confirm=$(printf '%s\n' No Yes | rofi -dmenu -i -no-custom -p "$choice?" -theme "$HOME/.config/rofi/powermenu/confirm.rasi") || exit 0
+    [[ $confirm == Yes ]] || exit 0
+    case "$choice" in
+      Suspend) loginctl suspend ;;
+      Logout) bspc quit ;;
+      Reboot) loginctl reboot ;;
+      'Power off') loginctl poweroff ;;
+    esac ;;
+esac

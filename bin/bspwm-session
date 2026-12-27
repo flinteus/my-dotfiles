@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+export PATH="$HOME/.local/bin:$PATH"
+export XDG_CURRENT_DESKTOP=bspwm
+export XDG_SESSION_TYPE=x11
+dbus-update-activation-environment DISPLAY XAUTHORITY XDG_CURRENT_DESKTOP 2>/dev/null || true
+pids=()
+start() { "$@" & pids+=("$!"); }
+cleanup() { if (( ${#pids[@]} )); then kill "${pids[@]}" 2>/dev/null || true; fi; }
+trap cleanup EXIT
+if [[ -n ${XDG_RUNTIME_DIR:-} ]]; then
+  pgrep -u "$UID" -x pipewire >/dev/null || start pipewire
+else
+  echo 'XDG_RUNTIME_DIR missing: log out and back in after enabling elogind.' >&2
+fi
+for agent in /usr/libexec/polkit-gnome-authentication-agent-1 /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1; do
+  if [[ -x "$agent" ]]; then start "$agent"; break; fi
+done
+command -v dunst >/dev/null && start dunst
+command -v xss-lock >/dev/null && start xss-lock -- i3lock -n
+bspwm

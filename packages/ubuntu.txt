@@ -1,0 +1,25 @@
+# Reference only: Ubuntu equivalents, NOT a full export of the old machine.
+xorg
+xinit
+bspwm
+sxhkd
+polybar
+picom
+rofi
+alacritty
+xwallpaper
+imagemagick
+zsh
+git
+neovim
+python3
+ripgrep
+fd-find
+build-essential
+network-manager
+bluez
+pipewire
+wireplumber
+pavucontrol
+fonts-dejavu
+# Export actual list on old Ubuntu: apt-mark showmanual > ubuntu-manual.txt

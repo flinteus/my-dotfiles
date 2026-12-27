@@ -1,21 +1,23 @@
 #!/bin/bash
+export PATH="$HOME/.local/bin:$PATH"
 
-# Обои
-#feh --bg-scale ~/wallpapers/mounts_and_riwer.png &
-#picom
-picom --config ~/.config/picom/picom.conf &
+# Restore last wallpaper (fallback to the existing collection).
+cache="${XDG_CACHE_HOME:-$HOME/.cache}/my-dotfiles/wallpaper"
+wall=$(cat "$cache" 2>/dev/null || true)
+[[ -f "$wall" ]] || wall="$HOME/Pictures/wallpapers/mounts_and_riwer.png"
+[[ ! -f "$wall" ]] || xwallpaper --stretch "$wall"
 
-# Установка темы курсора
-xsetroot -cursor_name left_ptr &
+# Avoid duplicate daemons on bspwm restart.
+pgrep -u "$UID" -x sxhkd >/dev/null || sxhkd &
+pgrep -u "$UID" -x picom >/dev/null || picom --config "$HOME/.config/picom/picom.conf" &
+xsetroot -cursor_name left_ptr
+setxkbmap us,ru -option '' -option grp:alt_shift_toggle
 
-# Запуск Polybar
-polybar top &
-
-# Горячие клавиши
-sxhkd &
-
-# Рабочие столы
-bspc monitor -d I II III IV V VI VII VIII IX X
+# Ten desktops, unchanged Roman names and geometry.
+if ! bspc query -D --names | grep -qx I; then
+    bspc monitor -d I II III IV V VI VII VIII IX X
+fi
+"$HOME/.config/polybar/launch.sh" &
 
 # Внешний вид
 bspc config border_width 2

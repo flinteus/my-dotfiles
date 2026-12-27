@@ -1,0 +1,2 @@
+# Requires void-repo-nonfree; see README for initramfs rebuild.
+intel-ucode

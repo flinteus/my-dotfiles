@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+wall=${1:?Usage: change-wall IMAGE}
+[[ -f "$wall" ]] || { echo "Missing wallpaper: $wall" >&2; exit 1; }
+wall=$(realpath -- "$wall")
+xwallpaper --stretch "$wall"
+cache="${XDG_CACHE_HOME:-$HOME/.cache}/my-dotfiles"
+mkdir -p "$cache"
+printf '%s\n' "$wall" > "$cache/wallpaper"
+if command -v wal >/dev/null; then
+  wal -n -s -t -i "$wall"
+  "$HOME/.local/bin/update-alacritty-pywal"
+fi

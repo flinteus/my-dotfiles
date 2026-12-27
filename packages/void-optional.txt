@@ -1,0 +1,7 @@
+# Install individually as needed after the core setup.
+tlp
+rust
+cargo
+python3-pip
+qalculate-gtk
+gimp
